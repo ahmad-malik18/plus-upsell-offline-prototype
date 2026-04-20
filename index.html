@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" data-at-theme-colors="light" data-at-theme-dimensions="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AllTrails Plus — 5 upsell concepts (pre / post trial)</title>
+    <link rel="stylesheet" href="./colors-light.css" />
+    <link rel="stylesheet" href="./dimensions-default.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--color-neutral-200, #e8eaed);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+        color: var(--color-text-primary);
+        -webkit-font-smoothing: antialiased;
+        padding: var(--space-200);
+        padding-bottom: max(var(--space-300), env(safe-area-inset-bottom));
+      }
+      .page-header {
+        max-width: 72rem;
+        margin: 0 auto var(--space-300);
+      }
+      .page-header h1 {
+        margin: 0 0 var(--space-100);
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: var(--font-letterspacing-600-responsive, -0.01em);
+      }
+      .page-header p {
+        margin: 0;
+        max-width: 46rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+      }
+      .page-header .meta {
+        margin-top: var(--space-150);
+        font-size: 0.8125rem;
+        color: var(--color-text-tertiary);
+      }
+      .matrix {
+        max-width: 72rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-450);
+      }
+      .concept-block {
+        background: var(--color-background-primary);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-100);
+        padding: var(--space-200);
+        border: 1px solid var(--color-border-separator);
+      }
+      .concept-block h2 {
+        margin: 0 0 var(--space-50);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .concept-block .intent {
+        margin: 0 0 var(--space-200);
+        font-size: 0.8125rem;
+        color: var(--color-text-secondary);
+        line-height: 1.45;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-200);
+      }
+      @media (min-width: 820px) {
+        .pair {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .col-label {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-text-tertiary);
+        margin-bottom: var(--space-100);
+      }
+      /* Phone shell */
+      .device {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+        background: var(--color-background-primary);
+        border-radius: 2.25rem;
+        box-shadow: var(--shadow-300);
+        overflow: hidden;
+        border: 1px solid var(--color-border-interactive);
+        min-height: 38rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .device-bar {
+        height: 2.75rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: var(--space-50);
+      }
+      .device-bar span {
+        width: 6.5rem;
+        height: 1.375rem;
+        background: var(--color-neutral-900);
+        border-radius: var(--radius-round);
+        opacity: 0.85;
+      }
+      .device-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--space-150) var(--space-200);
+        min-height: 0;
+      }
+      .close-row {
+        display: flex;
+        justify-content: flex-end;
+        padding: var(--space-50) 0;
+      }
+      .close-x {
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-round);
+        border: none;
+        background: var(--color-neutral-100);
+        color: var(--color-text-secondary);
+        font-size: 1.125rem;
+        line-height: 1;
+        cursor: default;
+      }
+      .kicker {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-text-secondary);
+        letter-spacing: 0.02em;
+        margin: 0 0 var(--space-50);
+      }
+      .kicker span {
+        color: var(--color-brand-pine);
+      }
+      .headline {
+        margin: 0 0 var(--space-100);
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .support {
+        margin: 0 0 var(--space-200);
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        color: var(--color-text-secondary);
+      }
+      .bullets {
+        list-style: none;
+        margin: 0 0 var(--space-200);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-100);
+      }
+      .bullets li {
+        position: relative;
+        padding-left: 1.125rem;
+        font-size: 0.875rem;
+        line-height: 1.35;
+        color: var(--color-text-primary);
+      }
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.45em;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: var(--radius-round);
+        background: var(--color-plus-500);
+      }
+      .cta-block {
+        margin-top: auto;
+      }
+      .btn-primary {
+        width: 100%;
+        border: none;
+        border-radius: var(--radius-lg);
+        padding: var(--space-150) var(--space-200);
+        font-size: 1rem;
+        font-weight: 700;
+        background: var(--color-text-primary);
+        color: var(--color-text-primary-inverse);
+        cursor: default;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-50);
+        line-height: 1.2;
+      }
+      .btn-primary small {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+      .trial-foot {
+        margin-top: var(--space-150);
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: var(--color-text-tertiary);
+        text-align: center;
+      }
+      .quiet-link {
+        display: block;
+        margin-top: var(--space-150);
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--color-text-tertiary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .tier-note {
+        margin-top: var(--space-100);
+        font-size: 0.6875rem;
+        color: var(--color-text-tertiary);
+        text-align: center;
+      }
+      /* --- Concept 1: signal + topo diagnostic --- */
+      .c1-visual {
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, var(--color-plus-100) 0%, var(--color-background-primary) 100%);
+        padding: var(--space-150);
+        margin-bottom: var(--space-200);
+        border: 1px solid var(--color-plus-200);
+      }
+      .c1-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-100);
+      }
+      .c1-signal {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 1rem;
+      }
+      .c1-signal b {
+        width: 4px;
+        border-radius: 1px;
+        background: var(--color-neutral-300);
+      }
+      .c1-signal b:nth-child(1) {
+        height: 4px;
+      }
+      .c1-signal b:nth-child(2) {
+        height: 6px;
+      }
+      .c1-signal b:nth-child(3) {
+        height: 8px;
+        background: var(--color-red-400);
+      }
+      .c1-signal b:nth-child(4) {
+        height: 10px;
+        background: var(--color-neutral-200);
+      }
+      .c1-label {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+      }
+      .c1-map {
+        margin-top: var(--space-150);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .c1-tile {
+        aspect-ratio: 1;
+        border-radius: var(--radius-sm);
+        background: repeating-linear-gradient(
+          -18deg,
+          var(--color-blue-200) 0 2px,
+          transparent 2px 7px
+        );
+        border: 1px solid var(--color-blue-300);
+        position: relative;
+      }
+      .c1-tile.on {
+        box-shadow: inset 0 0 0 2px var(--color-plus-500);
+      }
+      .c1-tile.on::after {
+        content: "↓";
+        position: absolute;
+        right: 3px;
+        bottom: 1px;
+        font-size: 0.625rem;
+        font-weight: 800;
+        color: var(--color-plus-600);
+      }
+      /* --- Concept 2: vertical editorial rail --- */
+      .c2-shell {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr;
+        gap: var(--space-150);
+        flex: 1;
+        min-height: 0;
+        margin-bottom: var(--space-150);
+      }
+      .c2-rail {
+        border-radius: var(--radius-lg);
+        background: linear-gradient(165deg, var(--color-plus-200), var(--color-blue-100));
+        position: relative;
+        overflow: hidden;
+        min-height: 11rem;
+      }
+      .c2-rail svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.55;
+      }
+      .c2-copy {
+        min-width: 0;
+      }
+      .c2-copy .headline {
+        font-size: 1.375rem;
+      }
+      /* --- Concept 3: journey ribbon --- */
+      .c3-path {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        margin-bottom: var(--space-200);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border-separator);
+        overflow: hidden;
+      }
+      .c3-step {
+        flex: 1;
+        padding: var(--space-100) var(--space-50);
+        text-align: center;
+        font-size: 0.625rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: var(--color-neutral-50);
+        border-right: 1px solid var(--color-border-separator);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-50);
+        color: var(--color-text-secondary);
+      }
+      .c3-step:last-child {
+        border-right: none;
+      }
+      .c3-step strong {
+        display: block;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: var(--radius-round);
+        background: var(--color-plus-200);
+        color: var(--color-plus-900);
+        font-size: 0.75rem;
+        line-height: 1.75rem;
+        text-align: center;
+      }
+      .c3-step.active {
+        background: var(--color-plus-100);
+        color: var(--color-plus-900);
+      }
+      /* --- Concept 4: poster / one message --- */
+      .c4-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: var(--space-150);
+      }
+      .c4-wrap .headline {
+        font-size: 1.75rem;
+        line-height: 1.08;
+      }
+      .c4-divider {
+        height: 1px;
+        background: var(--color-border-separator);
+        margin: var(--space-150) 0;
+      }
+      .c4-rows .bullets {
+        gap: 0;
+        margin-bottom: 0;
+      }
+      .c4-rows .bullets li {
+        padding: var(--space-100) 0 var(--space-100) 1.125rem;
+        border-bottom: 1px solid var(--color-border-separator);
+      }
+      .c4-rows .bullets li:last-child {
+        border-bottom: none;
+      }
+      /* --- Concept 5: in-app viewport --- */
+      .c5-viewport {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        height: 11.5rem;
+        margin-bottom: var(--space-200);
+        background: var(--color-blue-200);
+        border: 1px solid var(--color-border-interactive);
+      }
+      .c5-viewport::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(circle at 30% 40%, var(--color-map-custom-route-1) 0%, transparent 45%),
+          repeating-linear-gradient(12deg, var(--color-blue-300) 0 1px, transparent 1px 14px);
+        opacity: 0.35;
+      }
+      .c5-route {
+        position: absolute;
+        inset: 18% 12% 22% 18%;
+        border: 3px solid var(--color-map-activity);
+        border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+        filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.08));
+      }
+      .c5-dim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.35));
+      }
+      .c5-chip {
+        position: absolute;
+        left: 50%;
+        top: 42%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.94);
+        padding: var(--space-50) var(--space-100);
+        border-radius: var(--radius-round);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        box-shadow: var(--shadow-200);
+        white-space: nowrap;
+      }
+      .c5-badge {
+        position: absolute;
+        right: var(--space-100);
+        top: var(--space-100);
+        font-size: 0.5625rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        padding: var(--space-50) var(--space-100);
+        border-radius: var(--radius-sm);
+        background: var(--color-yellow-200);
+        color: var(--color-yellow-900);
+      }
+      details.swap {
+        margin-top: var(--space-150);
+        font-size: 0.8125rem;
+        color: var(--color-text-secondary);
+      }
+      details.swap summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--color-text-primary);
+      }
+      .swap-box {
+        margin-top: var(--space-100);
+        padding: var(--space-100);
+        background: var(--color-neutral-50);
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--color-border-interactive);
+        font-size: 0.8125rem;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Plus upsell — five layout concepts (offline / download)</h1>
+      <p>
+        Net-new directions for leadership review: each concept uses the same modular title block (headline + one support line +
+        three short bullets), one primary CTA, and AllTrails-forward framing with Plus as a functional unlock. Pre-trial keeps trial
+        truth compact and <em>below</em> the value block; post-trial removes trial language entirely. Visuals are schematic (maps /
+        signal / download), not photography.
+      </p>
+      <p class="meta">
+        Figma context (do not match comps):
+        <a href="https://www.figma.com/design/5lZfiEveGScwx75JKpB12W/Member-Journey-Explores?node-id=630-16264">Member Journey · 630-16264</a>
+        ·
+        <a href="https://www.figma.com/design/5lZfiEveGScwx75JKpB12W/Member-Journey-Explores?node-id=637-6125">Competitive refs · 637-6125</a>
+      </p>
+    </header>
+
+    <div class="matrix">
+      <!-- Concept 1 -->
+      <section class="concept-block" aria-labelledby="c1-title">
+        <h2 id="c1-title">1 — Field diagnostic (signal × map tiles)</h2>
+        <p class="intent">
+          Opens with a glanceable “field truth”: weak signal plus a small map-tile grid where one tile reads as downloaded. Copy
+          stack stays classic for scan speed; trial never competes with the headline.
+        </p>
+        <div class="pair">
+          <div>
+            <div class="col-label">A · Trial-eligible</div>
+            <div class="device" aria-label="Concept 1 pre-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c1-visual">
+                  <div class="c1-row">
+                    <span class="c1-label">Service fading</span>
+                    <div class="c1-signal" aria-hidden="true">
+                      <b></b><b></b><b></b><b></b>
+                    </div>
+                  </div>
+                  <div class="c1-map" aria-hidden="true">
+                    <div class="c1-tile"></div>
+                    <div class="c1-tile on"></div>
+                    <div class="c1-tile"></div>
+                    <div class="c1-tile"></div>
+                  </div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Keep the map when bars disappear</h3>
+                <p class="support">Download the map on Wi‑Fi or LTE, then hike with it on-device—even when service drops.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Start free trial
+                    <small>Then $11.99/mo · billed annually option at checkout</small>
+                  </button>
+                  <p class="trial-foot">7-day free trial · Cancel anytime · Plus unlocks offline maps &amp; navigation tools</p>
+                  <p class="tier-note">Plus is the paid tier inside AllTrails—not a separate app.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-label">B · Not trial-eligible</div>
+            <div class="device" aria-label="Concept 1 post-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c1-visual">
+                  <div class="c1-row">
+                    <span class="c1-label">On-trail reality</span>
+                    <div class="c1-signal" aria-hidden="true">
+                      <b></b><b></b><b></b><b></b>
+                    </div>
+                  </div>
+                  <div class="c1-map" aria-hidden="true">
+                    <div class="c1-tile"></div>
+                    <div class="c1-tile on"></div>
+                    <div class="c1-tile"></div>
+                    <div class="c1-tile"></div>
+                  </div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Subscribe for maps that work off-grid</h3>
+                <p class="support">Unlock offline access and navigation tools so your downloaded map is still there when service isn’t.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Subscribe to Plus
+                    <small>$11.99/mo · see annual pricing at checkout</small>
+                  </button>
+                  <p class="tier-note">Plus unlocks offline maps &amp; navigation inside AllTrails.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="swap">
+          <summary>Generic entry — modular swap (same shell)</summary>
+          <div class="swap-box">
+            <strong>Headline:</strong> “More trail tools in AllTrails” ·
+            <strong>Support:</strong> “Plus adds offline maps, navigation aids, and custom routes—still the same app you trust.” ·
+            <strong>Bullet 3:</strong> “Custom routes you can plan and follow”
+          </div>
+        </details>
+      </section>
+
+      <!-- Concept 2 -->
+      <section class="concept-block" aria-labelledby="c2-title">
+        <h2 id="c2-title">2 — Editorial rail (typography + abstract topo)</h2>
+        <p class="intent">
+          Asymmetric layout: a narrow “trail” column of vector contours (not a photo) anchors the outdoor context; copy carries the
+          sale. Different rhythm from centered hero + list paywalls.
+        </p>
+        <div class="pair">
+          <div>
+            <div class="col-label">A · Trial-eligible</div>
+            <div class="device" aria-label="Concept 2 pre-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c2-shell">
+                  <div class="c2-rail" aria-hidden="true">
+                    <svg viewBox="0 0 40 200" preserveAspectRatio="none">
+                      <path
+                        d="M8 200 C12 160 4 140 10 110 S6 70 12 40 S18 10 22 0"
+                        fill="none"
+                        stroke="var(--color-plus-600)"
+                        stroke-width="1.5"
+                        opacity="0.5"
+                      />
+                      <path
+                        d="M22 200 C26 170 30 150 28 120 S20 80 26 50 S32 20 36 0"
+                        fill="none"
+                        stroke="var(--color-blue-600)"
+                        stroke-width="1.2"
+                        opacity="0.35"
+                      />
+                    </svg>
+                  </div>
+                  <div class="c2-copy">
+                    <p class="kicker"><span>AllTrails</span></p>
+                    <h3 class="headline">Download once. Navigate even offline.</h3>
+                    <p class="support">Make “no service” a non-issue: your map lives on your phone for the trail you’re on.</p>
+                    <ul class="bullets">
+                      <li>Offline maps for the areas you choose</li>
+                      <li>Navigate without cell service</li>
+                      <li>Stay found when coverage cuts out</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Start free trial
+                    <small>Then $11.99/mo · billed annually option at checkout</small>
+                  </button>
+                  <p class="trial-foot">7-day free trial · Cancel anytime</p>
+                  <p class="tier-note">Plus unlocks offline maps &amp; navigation tools in AllTrails.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-label">B · Not trial-eligible</div>
+            <div class="device" aria-label="Concept 2 post-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c2-shell">
+                  <div class="c2-rail" aria-hidden="true">
+                    <svg viewBox="0 0 40 200" preserveAspectRatio="none">
+                      <path
+                        d="M8 200 C12 160 4 140 10 110 S6 70 12 40 S18 10 22 0"
+                        fill="none"
+                        stroke="var(--color-plus-600)"
+                        stroke-width="1.5"
+                        opacity="0.5"
+                      />
+                      <path
+                        d="M22 200 C26 170 30 150 28 120 S20 80 26 50 S32 20 36 0"
+                        fill="none"
+                        stroke="var(--color-blue-600)"
+                        stroke-width="1.2"
+                        opacity="0.35"
+                      />
+                    </svg>
+                  </div>
+                  <div class="c2-copy">
+                    <p class="kicker"><span>AllTrails</span></p>
+                    <h3 class="headline">Unlock offline maps &amp; safer navigation</h3>
+                    <p class="support">You’ve seen what spotty service feels like—keep the map and tools on-device with Plus.</p>
+                    <ul class="bullets">
+                      <li>Offline maps for the areas you choose</li>
+                      <li>Navigate without cell service</li>
+                      <li>Stay found when coverage cuts out</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Subscribe to Plus
+                    <small>$11.99/mo · see annual pricing at checkout</small>
+                  </button>
+                  <p class="tier-note">Same AllTrails app—Plus adds offline access.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="swap">
+          <summary>Generic entry — modular swap (same shell)</summary>
+          <div class="swap-box">
+            <strong>Headline:</strong> “AllTrails, with trail-day superpowers” ·
+            <strong>Support:</strong> “Offline maps, navigation tools, and custom routes—when you’re ready to go beyond Base.” ·
+            <strong>Bullet 3:</strong> “Custom routes for the hikes you plan”
+          </div>
+        </details>
+      </section>
+
+      <!-- Concept 3 -->
+      <section class="concept-block" aria-labelledby="c3-title">
+        <h2 id="c3-title">3 — Three-beat journey (download → offline → navigate)</h2>
+        <p class="intent">
+          Narrative strip teaches the mechanism (download) and the outcome (offline navigate) before price. Trial timeline is only in
+          the footer row for state A.
+        </p>
+        <div class="pair">
+          <div>
+            <div class="col-label">A · Trial-eligible</div>
+            <div class="device" aria-label="Concept 3 pre-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c3-path" aria-hidden="true">
+                  <div class="c3-step active"><strong>1</strong> Download</div>
+                  <div class="c3-step active"><strong>2</strong> Go offline</div>
+                  <div class="c3-step active"><strong>3</strong> Navigate</div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Turn “no service” into “still navigating”</h3>
+                <p class="support">Plus is how your map stays usable after you leave coverage—download is the on-ramp.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Start free trial
+                    <small>Then $11.99/mo · billed annually option at checkout</small>
+                  </button>
+                  <p class="trial-foot">7-day free trial · Cancel anytime</p>
+                  <p class="tier-note">Plus inside AllTrails · offline maps &amp; navigation tools</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-label">B · Not trial-eligible</div>
+            <div class="device" aria-label="Concept 3 post-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c3-path" aria-hidden="true">
+                  <div class="c3-step active"><strong>1</strong> Download</div>
+                  <div class="c3-step active"><strong>2</strong> Go offline</div>
+                  <div class="c3-step active"><strong>3</strong> Navigate</div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Bring AllTrails off the grid</h3>
+                <p class="support">Subscribe to keep downloads and navigation tools available whenever the trail has other plans for your signal.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Subscribe to Plus
+                    <small>$11.99/mo · see annual pricing at checkout</small>
+                  </button>
+                  <p class="tier-note">Plus adds offline maps &amp; navigation to AllTrails.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="swap">
+          <summary>Generic entry — modular swap (same shell)</summary>
+          <div class="swap-box">
+            Replace the journey labels with “Plan · Go · Adjust” if you want non-download triggers; headline example: “AllTrails
+            for serious trail days” · bullet 3 → “Custom routes for the hikes you plan.”
+          </div>
+        </details>
+      </section>
+
+      <!-- Concept 4 -->
+      <section class="concept-block" aria-labelledby="c4-title">
+        <h2 id="c4-title">4 — Poster + ledger bullets (maximum hierarchy)</h2>
+        <p class="intent">
+          One dominant line, then a tight ledger of three outcomes—almost no chrome. Imagery omitted on purpose; hierarchy does the
+          work.
+        </p>
+        <div class="pair">
+          <div>
+            <div class="col-label">A · Trial-eligible</div>
+            <div class="device" aria-label="Concept 4 pre-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c4-wrap">
+                  <p class="kicker"><span>AllTrails</span></p>
+                  <h3 class="headline">Maps that don’t need bars on your phone</h3>
+                  <p class="support">Download the trail map before you head out—then use it with navigation tools when service won’t cooperate.</p>
+                  <div class="c4-divider"></div>
+                  <div class="c4-rows">
+                    <ul class="bullets">
+                      <li>Offline maps for the areas you choose</li>
+                      <li>Navigate without cell service</li>
+                      <li>Stay found when coverage cuts out</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Start free trial
+                    <small>Then $11.99/mo · billed annually option at checkout</small>
+                  </button>
+                  <p class="trial-foot">7-day free trial · Cancel anytime · Plus unlocks offline maps &amp; navigation tools</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-label">B · Not trial-eligible</div>
+            <div class="device" aria-label="Concept 4 post-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c4-wrap">
+                  <p class="kicker"><span>AllTrails</span></p>
+                  <h3 class="headline">Keep downloads &amp; navigation on your phone</h3>
+                  <p class="support">Plus is the on-device layer that makes your map dependable when the network isn’t.</p>
+                  <div class="c4-divider"></div>
+                  <div class="c4-rows">
+                    <ul class="bullets">
+                      <li>Offline maps for the areas you choose</li>
+                      <li>Navigate without cell service</li>
+                      <li>Stay found when coverage cuts out</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Subscribe to Plus
+                    <small>$11.99/mo · see annual pricing at checkout</small>
+                  </button>
+                  <p class="tier-note">Plus unlocks offline maps &amp; navigation in AllTrails.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="swap">
+          <summary>Generic entry — modular swap (same shell)</summary>
+          <div class="swap-box">
+            <strong>Headline:</strong> “The same AllTrails—more capable on the trail” ·
+            <strong>Bullets:</strong> Offline maps for the areas you choose · Navigation tools when you need them · Custom routes for the hikes you plan
+          </div>
+        </details>
+      </section>
+
+      <!-- Concept 5 -->
+      <section class="concept-block" aria-labelledby="c5-title">
+        <h2 id="c5-title">5 — In-app viewport (map context + unlock sheet)</h2>
+        <p class="intent">
+          Mimics the product frame: map-like canvas with a route, a “low service” cue, and a single floating chip that names the
+          outcome. Feels like continuity from download / nav moments—not a marketing landing card.
+        </p>
+        <div class="pair">
+          <div>
+            <div class="col-label">A · Trial-eligible</div>
+            <div class="device" aria-label="Concept 5 pre-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c5-viewport" aria-hidden="true">
+                  <div class="c5-route"></div>
+                  <div class="c5-dim"></div>
+                  <div class="c5-badge">Weak service</div>
+                  <div class="c5-chip">Map stays on-device</div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Download the map. Keep it when signal dies.</h3>
+                <p class="support">Plus pairs offline maps with navigation tools so you’re not guessing when the trail gets quiet.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Start free trial
+                    <small>Then $11.99/mo · billed annually option at checkout</small>
+                  </button>
+                  <p class="trial-foot">7-day free trial · Cancel anytime</p>
+                  <p class="tier-note">Plus is optional inside AllTrails.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-label">B · Not trial-eligible</div>
+            <div class="device" aria-label="Concept 5 post-trial">
+              <div class="device-bar"><span></span></div>
+              <div class="device-body">
+                <div class="close-row"><button type="button" class="close-x" aria-hidden="true">×</button></div>
+                <div class="c5-viewport" aria-hidden="true">
+                  <div class="c5-route"></div>
+                  <div class="c5-dim"></div>
+                  <div class="c5-badge">Off grid</div>
+                  <div class="c5-chip">Offline maps + nav</div>
+                </div>
+                <p class="kicker"><span>AllTrails</span></p>
+                <h3 class="headline">Get Plus for maps that work without service</h3>
+                <p class="support">Subscribe to unlock offline maps and navigation tools—download stays on your phone for the trail you picked.</p>
+                <ul class="bullets">
+                  <li>Offline maps for the areas you choose</li>
+                  <li>Navigate without cell service</li>
+                  <li>Stay found when coverage cuts out</li>
+                </ul>
+                <div class="cta-block">
+                  <button type="button" class="btn-primary">
+                    Subscribe to Plus
+                    <small>$11.99/mo · see annual pricing at checkout</small>
+                  </button>
+                  <p class="tier-note">Plus unlocks offline maps &amp; navigation tools.</p>
+                  <span class="quiet-link">Maybe later</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="swap">
+          <summary>Generic entry — modular swap (same shell)</summary>
+          <div class="swap-box">
+            Change chip to “More trail tools” · headline “Upgrade AllTrails for trail-day depth” · bullets per generic set (third =
+            custom routes).
+          </div>
+        </details>
+      </section>
+    </div>
+  </body>
+</html>

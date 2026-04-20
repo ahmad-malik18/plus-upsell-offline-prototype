@@ -1,0 +1,228 @@
+/**
+ * Generated file
+ * Do not edit directly
+ */
+
+:root,
+[data-at-theme-colors='light'] {
+  --guide-midnight-background: #121720;
+  --guide-maroon-background: #221511;
+  --color-vendor-google: #3073df;
+  --color-vendor-facebook: #3c5997;
+  --color-scrim-dark: rgba(0, 0, 0, 0.7);
+  --color-scrim-light: rgba(0, 0, 0, 0.4);
+  --color-dataviz-1: #3571ca;
+  --color-conditions-steps: #c25c5b;
+  --color-conditions-rubber: #9258ae;
+  --color-conditions-plastic: #6174cb;
+  --color-conditions-snow: #92d8f5;
+  --color-conditions-metal: #acbec3;
+  --color-conditions-paved: #555f52;
+  --color-conditions-rock: #8a8783;
+  --color-conditions-gravel: #d4d2bf;
+  --color-conditions-sand: #e5bf79;
+  --color-conditions-natural: #af8657;
+  --color-conditions-wood: #805c5c;
+  --color-conditions-grass: #85b767;
+  --color-map-custom-route-4-outline: #7b510a;
+  --color-map-custom-route-3-outline: #4f3a64;
+  --color-map-custom-route-2-outline: #454276;
+  --color-map-custom-route-1-outline: #195c5d;
+  --color-map-custom-route-4: #edb326;
+  --color-map-custom-route-3: #ab7ee5;
+  --color-map-custom-route-2: #7d76ff;
+  --color-map-custom-route-1: #65dde1;
+  --color-map-waypoint-photo: #a581b1;
+  --color-map-waypoint-user: #889ada;
+  --color-map-waypoint-verified: #637acf;
+  --color-map-activity-outline: #24505e; /* Custom color. Border for activity */
+  --color-map-activity: #219ad8; /* Represents users activity data, like the path a user has taken during an activity */
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-text-light-secondary: rgba(255, 255, 255, 0.6);
+  --color-deprecated: #ff11ef; /* Internal use only */
+  --color-peak-900: #2a203a;
+  --color-peak-600: #8051c2;
+  --color-peak-500: #ac76f6;
+  --color-peak-400: #c09afb;
+  --color-peak-200: #efe7fe;
+  --color-plus-900: #1b2539;
+  --color-plus-600: #3f6cb2;
+  --color-plus-500: #6395e9;
+  --color-plus-200: #e2ebfb;
+  --color-plus-100: #ebeeff;
+  --color-orange-400: #f8903c;
+  --color-orange-300: #f8bc98;
+  --color-orange-100: #fff3eb;
+  --color-purple-100: #f7f3fe;
+  --color-yellow-900: #2f2312;
+  --color-yellow-800: #493415;
+  --color-yellow-700: #6d4e1e;
+  --color-yellow-600: #926922;
+  --color-yellow-500: #bb8a15;
+  --color-yellow-400: #edb326;
+  --color-yellow-300: #facc70;
+  --color-yellow-200: #fce8c6;
+  --color-yellow-100: #fef4e4;
+  --color-blue-900: #18253a;
+  --color-blue-800: #23385a;
+  --color-blue-700: #30538b;
+  --color-blue-600: #3a70c6;
+  --color-blue-500: #4c8bf9;
+  --color-blue-400: #81b0fb;
+  --color-blue-300: #bcd6fc;
+  --color-blue-200: #dbeafd;
+  --color-blue-100: #eef6fe;
+  --color-red-900: #361d14;
+  --color-red-800: #572918;
+  --color-red-700: #853b20;
+  --color-red-600: #ba4c21;
+  --color-red-500: #e9653a;
+  --color-red-400: #f29379;
+  --color-red-300: #fdaa9b;
+  --color-red-200: #fae4df;
+  --color-red-100: #fdf1ed;
+  --color-green-800: #293e23;
+  --color-green-700: #375c2d;
+  --color-green-600: #458134;
+  --color-green-500: #4da330;
+  --color-green-400: #70c55c;
+  --color-green-300: #99e68a;
+  --color-green-200: #d8f5d4;
+  --color-green-100: #eef7ed;
+  --color-neutral-900-a: rgba(17, 23, 14, 0.92);
+  --color-neutral-800-a: rgba(17, 23, 14, 0.86);
+  --color-neutral-700-a: rgba(17, 23, 14, 0.71);
+  --color-neutral-600-a: rgba(17, 23, 14, 0.61);
+  --color-neutral-500-a: rgba(17, 23, 14, 0.46);
+  --color-neutral-400-a: rgba(17, 23, 14, 0.33);
+  --color-neutral-300-a: rgba(17, 23, 14, 0.18);
+  --color-neutral-200-a: rgba(17, 23, 14, 0.1);
+  --color-neutral-100-a: rgba(17, 23, 14, 0.06);
+  --color-neutral-50-a: rgba(17, 23, 14, 0.03);
+  --color-neutral-transparent: rgba(0, 0, 0, 0);
+  --color-neutral-black: #000000;
+  --color-neutral-white: #ffffff;
+  --color-neutral-1000: #0e110e;
+  --color-neutral-950: #151915;
+  --color-neutral-900: #222621;
+  --color-neutral-800: #343933;
+  --color-neutral-700: #535b52;
+  --color-neutral-600: #6b746a;
+  --color-neutral-500: #8b958a;
+  --color-neutral-400: #aab3a9;
+  --color-neutral-300: #d0d6ce;
+  --color-neutral-200: #e6eae6;
+  --color-neutral-100: #f4f5f4;
+  --color-neutral-50: #fafafa;
+  --color-brand-birch: #f2eee7;
+  --color-brand-sand: #c1af98;
+  --color-brand-moss: #7d867c;
+  --color-brand-fog: #dce1db;
+  --color-brand-dusk: #9889b3;
+  --color-brand-lavender: #d3cbe5;
+  --color-brand-pine: #1b2818;
+  --color-brand-onyx: #161f13;
+  --color-brand-neon-dark: #6add36;
+  --color-brand-neon: #94f477;
+  --guide-midnight-blockquote: var(--color-blue-100);
+  --guide-redwood-blockquote: var(--color-red-100);
+  --guide-redwood-background: var(--color-red-800);
+  --guide-goldenrod-blockquote: var(--color-yellow-100);
+  --guide-goldenrod-background: var(--color-yellow-700);
+  --guide-brown-blockquote: var(--color-yellow-200);
+  --guide-brown-background: var(--color-yellow-900);
+  --guide-maroon-blockquote: var(--color-red-200);
+  --guide-evergreen-blockquote: var(--color-green-100);
+  --guide-evergreen-background: var(--color-brand-pine);
+  --guide-blackforest-blockquote: var(--color-green-100);
+  --guide-blackforest-background: var(--color-brand-onyx);
+  --color-vendor-apple: var(--color-neutral-black);
+  --color-conditions-unknown: var(--color-neutral-100);
+  --color-map-condition-outline: var(--color-neutral-black); /* Border for polyline with conditions overlay */
+  --color-map-poi-outline: var(--color-green-700); /* Border for POI */
+  --color-map-poi: var(--color-green-100); /* when a trail intersects a POI */
+  --color-map-route-outline: var(--color-green-700); /* border for route */
+  --color-map-route: var(--color-brand-neon); /* Represents AllTrails specified route information, like route polyline, route elevation etc */
+  --color-badge-complete: var(--color-neutral-800);
+  --color-uv-2: var(--color-yellow-300);
+  --color-uv-1: var(--color-green-300);
+  --color-difficulty-strenuous: var(--color-red-800);
+  --color-difficulty-hard: var(--color-red-500);
+  --color-difficulty-moderate: var(--color-yellow-400);
+  --color-difficulty-easy: var(--color-green-500);
+  --color-border-focus-default: var(--color-blue-500);
+  --color-border-focus-primary: var(--color-blue-500); /* deprecating, use focus-default */
+  --color-border-interactive-hover: var(--color-neutral-400);
+  --color-border-interactive: var(--color-neutral-300);
+  --color-border-separator: var(--color-neutral-200-a);
+  --color-background-brand-lavender: var(--color-brand-lavender);
+  --color-background-brand-sand: var(--color-brand-sand);
+  --color-background-brand-birch: var(--color-brand-birch);
+  --color-background-tinted: var(--color-neutral-200-a);
+  --color-background-inverse: var(--color-brand-onyx); /* this should replace bg primary inverse overlay */
+  --color-background-info-strong: var(--color-blue-600);
+  --color-background-info-base: var(--color-blue-500);
+  --color-background-info-weak: var(--color-blue-100);
+  --color-background-caution-strong: var(--color-yellow-600);
+  --color-background-caution-base: var(--color-yellow-400);
+  --color-background-caution-weak: var(--color-yellow-100);
+  --color-background-error-strong: var(--color-red-600);
+  --color-background-error-base: var(--color-red-500);
+  --color-background-error-weak: var(--color-red-100);
+  --color-background-success-strong: var(--color-green-600);
+  --color-background-success-base: var(--color-green-500);
+  --color-background-success-weak: var(--color-green-100);
+  --color-background-peak: var(--color-peak-200);
+  --color-background-plus: var(--color-plus-200);
+  --color-background-disabled: var(--color-neutral-50);
+  --color-background-accent-hover: var(--color-brand-neon-dark);
+  --color-background-accent: var(--color-brand-neon);
+  --color-background-tertiary-hover: var(--color-neutral-300);
+  --color-background-tertiary: var(--color-neutral-200);
+  --color-background-secondary-hover: var(--color-neutral-200);
+  --color-background-secondary: var(--color-neutral-100);
+  --color-background-primary-hover: var(--color-neutral-50);
+  --color-background-primary: var(--color-neutral-white);
+  --color-text-link-inverse-hover: var(--color-neutral-100); /* deprecate, use text tokens instead */
+  --color-text-link-inverse: var(--color-neutral-white); /* deprecate, use text tokens instead */
+  --color-text-dark: var(--color-brand-onyx);
+  --color-text-light: var(--color-neutral-white);
+  --color-text-peak: var(--color-peak-600);
+  --color-text-plus: var(--color-plus-600);
+  --color-text-info: var(--color-blue-700);
+  --color-text-caution: var(--color-yellow-600);
+  --color-text-success: var(--color-green-700);
+  --color-text-error: var(--color-red-600);
+  --color-text-disabled: var(--color-neutral-200);
+  --color-text-inverse-hover: var(--color-neutral-100);
+  --color-text-primary-inverse: var(--color-neutral-white);
+  --color-text-tertiary: var(--color-neutral-500);
+  --color-text-secondary-hover: var(--color-neutral-700);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-primary-hover: var(--color-neutral-800);
+  --color-text-primary: var(--color-brand-onyx);
+  --color-orange-base: var(--color-orange-400);
+  --color-purple-base: var(--color-brand-dusk);
+  --color-yellow-base: var(--color-yellow-400);
+  --color-blue-base: var(--color-blue-500);
+  --color-red-base: var(--color-red-500);
+  --color-green-base: var(--color-green-500);
+  --color-green-950: var(--color-brand-onyx);
+  --color-green-900: var(--color-brand-pine);
+  --color-badge-verified: var(--color-badge-complete);
+  --color-uv-5: var(--color-purple-base);
+  --color-uv-4: var(--color-red-base);
+  --color-uv-3: var(--color-orange-base);
+  --color-interactive-primary-hover: var(--color-text-primary-hover);
+  --color-interactive-accent-hover: var(--color-text-primary-hover);
+  --color-interactive-primary: var(--color-text-primary);
+  --color-interactive-accent: var(--color-text-primary); /* interactive items that become neon in dark mode */
+  --color-border-error: var(--color-background-error-strong);
+  --color-border-disabled: var(--color-border-separator);
+  --color-border-active: var(--color-text-primary);
+  --color-background-elevated: var(--color-background-primary);
+  --color-text-link-secondary: var(--color-text-primary); /* deprecate, use text tokens instead */
+  --color-text-link-primary-hover: var(--color-text-primary-hover);
+  --color-text-link-primary: var(--color-text-primary); /* deprecate, use text tokens instead */
+  --color-text-placeholder: var(--color-text-secondary);
+}
